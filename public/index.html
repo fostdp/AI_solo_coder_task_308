@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>虚拟水族箱养成游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="game-header">
+      <h1>🐟 虚拟水族箱养成</h1>
+      <div class="user-info">
+        <span id="coins-display">💰 金币: 100</span>
+        <span id="visitor-mode">🏠 主人模式</span>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <div class="tank-container">
+        <canvas id="aquarium" width="800" height="500"></canvas>
+        <div class="tank-info">
+          <span>水质: <span id="water-quality">100%</span></span>
+          <span>鱼: <span id="fish-count">0</span>条</span>
+          <span>鱼卵: <span id="egg-count">0</span></span>
+        </div>
+      </div>
+
+      <div class="control-panel">
+        <div class="panel-section">
+          <h3>🐠 鱼苗选择</h3>
+          <select id="fish-type">
+            <option value="goldfish">金鱼 (免费)</option>
+            <option value="betta">斗鱼 (免费)</option>
+            <option value="neon">霓虹灯 (免费)</option>
+            <option value="clownfish">小丑鱼 (免费)</option>
+          </select>
+          <button id="btn-add-fish">放入鱼缸</button>
+        </div>
+
+        <div class="panel-section">
+          <h3>🔧 日常操作</h3>
+          <button id="btn-feed">🍞 投食</button>
+          <button id="btn-change-water">🔄 换水</button>
+        </div>
+
+        <div class="panel-section">
+          <h3>💕 繁殖系统</h3>
+          <div class="breed-select">
+            <select id="breed-fish1">
+              <option value="">选择第一条鱼</option>
+            </select>
+            <select id="breed-fish2">
+              <option value="">选择第二条鱼</option>
+            </select>
+          </div>
+          <button id="btn-breed">🥚 产卵</button>
+          <p class="tip">条件: 等级≥5, 健康≥70%, 饱食≥50%</p>
+        </div>
+
+        <div class="panel-section">
+          <h3>🛒 商店</h3>
+          <div id="shop-items" class="shop-grid"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>💬 社交</h3>
+          <button id="btn-toggle-visitor">👥 切换访客模式</button>
+          <button id="btn-open-messages">📬 查看留言</button>
+          <div id="visitor-controls" class="visitor-controls hidden">
+            <p class="visitor-tip">作为访客，可以投喂其他用户的鱼获得金币</p>
+            <div class="message-form">
+              <textarea id="message-content" placeholder="写下你的留言..."></textarea>
+              <div class="gift-controls">
+                <label>赠送金币:</label>
+                <input type="number" id="gift-amount" min="0" max="100" value="0">
+              </div>
+              <button id="btn-send-message">📤 发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modal-title">标题</h2>
+          <button id="modal-close" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip hidden"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
